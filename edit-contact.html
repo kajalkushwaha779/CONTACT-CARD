@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Contact Card | My Social Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-left-wrap" title="My Social Space Home">
+          <div class="brand-mark" aria-hidden="true">MS</div>
+          <div class="brand-text">
+            <span class="brand-name">My Social Space</span>
+            <span class="brand-tagline">Contact Studio</span>
+          </div>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-collapsible">
+        <a href="add-contact.html" class="btn btn-terra sidebar-cta">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Contact Card</span>
+        </a>
+
+        <p class="sidebar-nav-label">Directory</p>
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="index.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <circle cx="9" cy="11" r="2.5"></circle>
+              <path d="M5.5 16c.8-1.8 2-2.5 3.5-2.5s2.7.7 3.5 2.5"></path>
+              <line x1="15" y1="9" x2="19" y2="9"></line>
+              <line x1="15" y1="13" x2="19" y2="13"></line>
+            </svg>
+            <span>All Contacts</span>
+            <span class="side-count" id="side-count-all">0</span>
+          </a>
+          <a href="favorites.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Favorites</span>
+            <span class="side-count" id="side-count-fav">0</span>
+          </a>
+          <a href="recent.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Recently Added</span>
+            <span class="side-count" id="side-count-recent">0</span>
+          </a>
+          <a href="search.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search &amp; A–Z</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Local Storage Sync</strong><br>
+          All cards stay saved privately inside your browser.
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <main class="workspace-content">
+        <header class="page-head">
+          <div>
+            <span class="page-eyebrow">Update Card</span>
+            <h1 class="page-title">Edit Contact</h1>
+            <p class="page-desc" id="edit-subtitle">Update contact card details below.</p>
+          </div>
+          <a href="index.html" class="btn btn-outline">
+            <svg viewBox="0 0 24 24">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span>All Contacts</span>
+          </a>
+        </header>
+
+        <section class="editor-layout" id="editor-layout" aria-label="Edit contact form and live preview">
+          <div class="panel">
+            <h2 class="panel-title">Modify Information</h2>
+            <p class="panel-subtitle">Changes appear instantly in the card preview.</p>
+
+            <form id="form-handle" novalidate>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="contact-name" class="field-label">
+                    <span>Full Name <span class="req-dot">*</span></span>
+                    <span class="field-hint">First &amp; Last</span>
+                  </label>
+                  <input type="text" id="contact-name" name="fullName" class="field-input" autocomplete="name">
+                  <p class="field-alert d-none" id="name-alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <label for="contact-phone" class="field-label">
+                    <span>Phone Number <span class="req-dot">*</span></span>
+                    <span class="field-hint">Direct line</span>
+                  </label>
+                  <input type="tel" id="contact-phone" name="phone" class="field-input" autocomplete="tel">
+                  <p class="field-alert d-none" id="contact-alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <label for="contact-email" class="field-label">
+                    <span>Email Address <span class="req-dot">*</span></span>
+                    <span class="field-hint">Primary email</span>
+                  </label>
+                  <input type="email" id="contact-email" name="email" class="field-input" autocomplete="email">
+                  <p class="field-alert d-none" id="email-alert"></p>
+                </div>
+
+                <div class="field-group">
+                  <label for="contact-category" class="field-label">
+                    <span>Category</span>
+                    <span class="field-hint">Color spine</span>
+                  </label>
+                  <select id="contact-category" name="category" class="field-input">
+                    <option value="Work">Work</option>
+                    <option value="Family">Family</option>
+                    <option value="Friend">Friend</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div class="field-group field-full">
+                  <label for="contact-company" class="field-label">
+                    <span>Company / Organization</span>
+                    <span class="field-hint">Optional</span>
+                  </label>
+                  <input type="text" id="contact-company" name="company" class="field-input" autocomplete="organization">
+                </div>
+
+                <div class="field-group field-full">
+                  <label class="fav-toggle-card" for="contact-favorite">
+                    <input type="checkbox" id="contact-favorite" name="isFavorite" value="yes" class="fav-checkbox">
+                    <span>Pin this card to Favorites</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-footer">
+                <a href="index.html" class="btn btn-outline" id="cancel-edit-link">Cancel</a>
+                <button type="submit" class="btn btn-forest">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                    <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                    <polyline points="7 3 7 8 15 8"></polyline>
+                  </svg>
+                  <span>Save Changes</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <aside class="preview-column" aria-label="Live calling card preview">
+            <div class="preview-label">Live Card Preview</div>
+            <div class="preview-card-mock" id="preview-card" data-category="Work">
+              <div class="preview-top">
+                <div class="monogram preview-monogram tone-forest" id="pv-monogram">--</div>
+                <svg class="star-icon star-inactive" id="pv-star" viewBox="0 0 24 24" aria-hidden="true">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+              <div>
+                <h3 class="preview-name" id="pv-name">--</h3>
+                <p class="preview-company" id="pv-company">--</p>
+              </div>
+              <div class="preview-lines">
+                <div class="preview-line">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span id="pv-phone" class="cc-phone">--</span>
+                </div>
+                <div class="preview-line">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span id="pv-email">--</span>
+                </div>
+              </div>
+              <div>
+                <span class="tag tag-work" id="pv-tag">Work</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+
+        <aside class="empty-panel d-none" id="not-found-card" aria-label="Contact not found">
+          <h2 class="empty-title">Card Not Found</h2>
+          <p class="empty-desc">We could not locate the contact card you tried to edit.</p>
+          <a href="index.html" class="btn btn-forest">Back to All Contacts</a>
+        </aside>
+      </main>
+
+      <footer class="workspace-footer">
+        <p>&copy; 2026 My Social Space — Personal &amp; Work Contact Card Studio.</p>
+        <p>Stored locally in your browser.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/contacts.js"></script>
+  <script src="js/form-validation.js"></script>
+  <script src="js/edit-contact.js"></script>
+</body>
+
+</html>

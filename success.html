@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Action Complete | My Social Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/media.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <a href="index.html" class="brand-left-wrap" title="My Social Space Home">
+          <div class="brand-mark" aria-hidden="true">MS</div>
+          <div class="brand-text">
+            <span class="brand-name">My Social Space</span>
+            <span class="brand-tagline">Contact Studio</span>
+          </div>
+        </a>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation" aria-expanded="false">
+          <svg viewBox="0 0 24 24">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="sidebar-collapsible">
+        <a href="add-contact.html" class="btn btn-terra sidebar-cta">
+          <svg viewBox="0 0 24 24">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>New Contact Card</span>
+        </a>
+
+        <p class="sidebar-nav-label">Directory</p>
+        <nav class="sidebar-nav" aria-label="Main Navigation">
+          <a href="index.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <circle cx="9" cy="11" r="2.5"></circle>
+              <path d="M5.5 16c.8-1.8 2-2.5 3.5-2.5s2.7.7 3.5 2.5"></path>
+              <line x1="15" y1="9" x2="19" y2="9"></line>
+              <line x1="15" y1="13" x2="19" y2="13"></line>
+            </svg>
+            <span>All Contacts</span>
+            <span class="side-count" id="side-count-all">0</span>
+          </a>
+          <a href="favorites.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>Favorites</span>
+            <span class="side-count" id="side-count-fav">0</span>
+          </a>
+          <a href="recent.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span>Recently Added</span>
+            <span class="side-count" id="side-count-recent">0</span>
+          </a>
+          <a href="search.html" class="side-link">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search &amp; A–Z</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <strong>Local Storage Sync</strong><br>
+          All cards stay saved privately inside your browser.
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-workspace">
+      <main class="workspace-content">
+        <div class="status-stage">
+          <section class="ticket-card" aria-label="Action completion confirmation">
+            <div class="ticket-icon success" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+
+            <h1 class="ticket-title" id="success-title">All Set!</h1>
+            <p class="ticket-text" id="success-message">
+              Your My Social Space directory has been updated and saved locally.
+            </p>
+
+            <div class="ticket-actions">
+              <a href="index.html" class="btn btn-forest" id="back-to-contact-link">Back to All Contacts</a>
+              <a href="contact-details.html" class="btn btn-terra d-none" id="view-updated-link">Open Card</a>
+              <a href="add-contact.html" class="btn btn-outline">Add Another</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="workspace-footer">
+        <p>&copy; 2026 My Social Space — Personal &amp; Work Contact Card Studio.</p>
+        <p>Stored locally in your browser.</p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/contacts.js"></script>
+  <script src="js/success.js"></script>
+</body>
+
+</html>
